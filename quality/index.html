@@ -897,7 +897,12 @@
 
   <div class="prose">
     <h3>The doors that only open one way</h3>
-    <p>Some changes don't get cheaper no matter how fast you deploy. For these the old bar stands: test before, as if you can't roll back, because you can't.</p>
+  </div>
+  <div class="quotes rv">
+    <blockquote><p>"Some decisions are consequential and irreversible or nearly irreversible – one-way doors – and these decisions must be made methodically, carefully, slowly, with great deliberation and consultation."</p><cite>Jeff Bezos · Amazon shareholder letter, 2015</cite></blockquote>
+  </div>
+  <div class="prose">
+    <p>Bezos was writing about business decisions, but it maps exactly. Some changes don't get cheaper no matter how fast you deploy. For these the old bar stands: test before, as if you can't roll back, because you can't.</p>
     <ul>
       <li><b>Money.</b> A charge taken twice, a refund not issued, a transfer sent to the wrong place.</li>
       <li><b>Data.</b> Records written wrong, migrations, deletes, backfills. Rolling back code doesn't roll back rows.</li>
@@ -1115,6 +1120,29 @@
    <p class="scroll-hint">scroll the diagram →</p>
    <figcaption id="dx3-cap">Testing types and methods: static (reviews and static analysis) and dynamic, by how much of the inside you see (transparent, translucent or opaque box), when it runs (build time or run time), and whether it checks function or non-functional qualities.</figcaption>
   </figure>
+  <details class="more">
+    <summary>Test data</summary>
+    <div class="inner prose">
+      <p>The integrity of test data directly affects test results; compromise it and you get false results. A test data set should be realistic, valid and versatile, and the test strategy should cover how to provision, secure, reuse and maintain it.</p>
+      <p><b>Understand each data element</b> along six dimensions: <b>type</b> (input or existing), <b>value</b> (specific or a class of values), <b>time</b> (anything that expires, like credentials, is often why stable tests suddenly fail), <b>reuse</b> (an account can be reused; an order you ship can't), <b>volume</b> (for load and performance), and <b>source</b> (which database, environment or feed).</p>
+      <p><b>Production data</b> has all the naturally occurring complexity that synthetic data falls short of, but copying it is tedious, it drifts when it depends on many tables, it needs obfuscation for privacy and compliance, and it can't test new functionality. Limit it to a stable subset of tests. AI-synthesized data closes much of the realism gap without the privacy risk.</p>
+      <p><b>Automate</b> data creation, prerequisites and cleanup to keep pace with CI/CD, and audit the data regularly so it doesn't go stale and produce false failures.</p>
+    </div>
+  </details>
+  <details class="more">
+    <summary>Accessibility</summary>
+    <div class="inner prose">
+      <p>Accessibility (a11y) means making a product usable by everyone, with or without disabilities. About one in seven people has some form of disability, permanent or temporary. It's the right thing to do, it's better UX for everyone, it widens your audience, and in many countries it's the law.</p>
+      <p><b>Myths to bust:</b></p>
+      <ul>
+        <li><b>"We don't have time."</b> You don't if it's left to the end. Make it accessibility-first.</li>
+        <li><b>"It's the testers' job."</b> It's everyone's: developers, designers, product, test.</li>
+        <li><b>"Automated checks cover it."</b> Tools catch roughly 20–40% of issues. Passing scans don't mean accessible.</li>
+        <li><b>"It's hard."</b> Start with a keyboard and no mouse, then a screen reader (VoiceOver is built into the Mac; NVDA on Windows), then axe, WAVE or Lighthouse.</li>
+        <li><b>"We're WCAG AA, so we're accessible."</b> WCAG is a great guideline. Use it with real user research, and invite real users to test. There's no such thing as 100% accessible.</li>
+      </ul>
+    </div>
+  </details>
 </section>
 
 <!-- 06 -->
@@ -1423,10 +1451,9 @@ n't target them.</p>
   <div class="quotes rv">
     <blockquote><p>"You should deploy your code continuously throughout the day or week. But you should wrap any large, user-visible behavior changes behind a feature flag, so you can release that code by flipping a flag."</p><cite>Charity Majors · Deploys Are the Wrong Way to Change User Experience</cite></blockquote>
     <blockquote><p>"Feature flags allow you to separate code deployments from feature releases. As a result, developers can deploy to production whenever they want, and the business can release when it's ready."</p><cite>LaunchDarkly · Why decouple deployments from releases</cite></blockquote>
-    <blockquote><p>"Some decisions are consequential and irreversible or nearly irreversible – one-way doors – and these decisions must be made methodically, carefully, slowly, with great deliberation and consultation."</p><cite>Jeff Bezos · Amazon shareholder letter, 2015</cite></blockquote>
   </div>
   <div class="prose">
-    <p>Bezos was writing about business decisions, but it maps exactly. A flag turns most releases into two-way doors, which is why they can move fast. The ones without a switch are one-way doors, and they get the slow, careful treatment. The mistake in both directions is the same: treating a one-way door like a flag flip, or treating every flag flip like a one-way door.</p>
+    <p>A flag turns most releases into two-way doors, which is why they can move fast. The ones without a switch are the one-way doors from <a href="#enough">section 03</a>, and they get the slow, careful treatment. The mistake in both directions is the same: treating a one-way door like a flag flip, or treating every flag flip like a one-way door.</p>
     <p>I've shipped under a lot of release models. At one end, sign-off was the pipeline itself: the tests passed and the change went to production. At the other, every release needs a recorded sign-off before it deploys and a verification sign-off after, with plenty of variations in between. All of them can deliver quality. The heavier models cost more per release, and that cost falls fastest when the evidence behind each sign-off comes from tooling — test results, monitors, dashboards — instead of people re-checking by hand. Modern tooling doesn't remove the sign-off; it makes the sign-off faster and better informed.</p>
     <p class="def"><b>Canary releases</b>Run the new version in production with a slice of real traffic and a safe rollback strategy. It tests capacity, and captures how the new version affects production before everyone gets it.</p>
     <p class="def"><b>A/B testing</b>Diligent use of A/B tests and flags gives the team flexibility, and gauges feature readiness from the customer's side: how it behaves in the real world, not only whether it works.</p>
@@ -1496,6 +1523,13 @@ n't target them.</p>
     </ul>
     <p>AI can draft charters and point at risky areas. People decide what's worth an afternoon.</p>
   </div>
+  <details class="more">
+    <summary>Code quality and working agreements</summary>
+    <div class="inner prose">
+      <p>Good code does what it should, follows a consistent style, is easy to understand, is documented, and can be tested. Keep methods small and reusable, limit arguments, handle exceptions and defaults, keep PRs small, update docs and changelogs, and cover existing behavior with tests before refactoring. Much of this belongs in static checks. Measure it with defect metrics and complexity (cyclomatic complexity is decisions + 1; high is hard to test and error-prone).</p>
+      <p>Teams should agree how they work on quality: TDD, BDD or both; pairing; who writes and runs which tests; what's in the DoD; which tools, metrics and standards. These ground rules evolve, usually out of retrospectives, and should be refactored once in a while.</p>
+    </div>
+  </details>
 </section>
 
 <!-- 09 -->
@@ -1507,43 +1541,7 @@ n't target them.</p>
   <div class="prose">
     <p><b>Manual testing</b>: people run test cases or explore the application to find what scripts miss. <b>Automated testing</b>: tools and scripts check functionality, usually in the pipeline. <b>AI-assisted testing</b>: machine learning, language models and agents that generate tests, prioritize them, analyze results, and find patterns humans or scripts might miss.</p>
 
-    <h3>Where it pays off</h3>
-    <div class="ly-grid">
-      <div>
-        <h4>In the pipeline</h4>
-        <ul>
-          <li>Test impact analysis: run the tests this change can affect, first.</li>
-          <li>Test healing when UI locators or APIs change.</li>
-          <li>Flaky test detection and quarantine.</li>
-          <li>Prioritizing critical and failure-prone tests.</li>
-        </ul>
-        <h4>In triage</h4>
-        <ul>
-          <li>Anomaly detection in logs and results.</li>
-          <li>Clustering similar failures so one root cause is one ticket.</li>
-          <li>Root cause suggestions from logs, traces and the diff.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>In data and setup</h4>
-        <ul>
-          <li>Realistic, varied synthetic test data.</li>
-          <li>Robust locator selection for UI automation.</li>
-          <li>Test cases from requirements, stories or recorded flows.</li>
-        </ul>
-        <h4>Everywhere else</h4>
-        <ul>
-          <li>Visual regression, accessibility scanning, security findings.</li>
-          <li>Suggesting high-risk or untested areas to explore.</li>
-          <li>Requirements-to-test traceability and gap analysis.</li>
-          <li>Finding obsolete or redundant tests.</li>
-          <li>Performance regression detection.</li>
-        </ul>
-      </div>
-    </div>
-
-
-    <h3>Effective use of AI</h3>
+    <h3>Using AI to test</h3>
     <p>AI-assisted testing can accelerate test creation and maintenance, by generating or updating tests as code and UI change. It can improve defect detection through anomaly detection and pattern recognition. It can enhance exploratory testing by suggesting the areas most likely to hide defects. And it can optimize coverage by finding redundant or missing tests. Here is where each use pays off, and how much to trust it.</p>
   </div>
   <figure class="fig rv amfig" aria-labelledby="am-cap">
@@ -1560,10 +1558,11 @@ n't target them.</p>
     <figcaption id="am-cap">The trust level follows the two rules in <a href="#rules">section 02</a> and the doors in <a href="#enough">section 03</a>: anything that changes what a test asserts, adds or removes tests, or sets a visual baseline gets a person's approval first. Everything else is checked after the fact. Tools named are examples (GitHub; Snyk; Applitools).</figcaption>
   </figure>
   <div class="prose">
-    <h3>What changes when AI writes the code</h3>
+    <h3>When AI writes the code</h3>
     <p class="def"><b>Code got cheap. Being wrong didn't</b>AI makes writing code fast, so there is more change, more often. Verification becomes the bottleneck, and the tester's job gets bigger, not smaller.</p>
     <p class="def"><b>The output is a claim</b>Rule one applies to agents the same as to people. "Done, all tests pass" gets checked: which tests, what they asserted, what is actually served.</p>
     <p class="def"><b>Don't let the same model grade its own homework</b>Tests generated from the code assert what the code does. Tests should come from the requirement or the acceptance criteria, which is one more reason to write those well. BDD-style acceptance criteria turn out to be excellent prompts.</p>
+    <h3>Checking the AI</h3>
     <p class="def"><b>Use an adversarial model to check model output</b>Point a second model at the first one's output with one job: find what's wrong. Use a different model, ideally from a different vendor, because model judges tend to favor answers like their own (Zheng et al.). Prompt it to attack, not to agree: missing cases, wrong assertions, hallucinated APIs, security holes. Where the two disagree, a person decides. And measure the checker like any other test: what it catches, what it misses, how often it cries wolf.</p>
     <p class="def"><b>Healing needs a gate</b>A healed test that passes against the wrong element is worse than a failing test, because it hides the failure. Heal the locator, then prove the new one finds the same element, and keep a person in the loop for anything that changes what is asserted. In my own healing work the number I watch is "wrong heals kept," and it has to stay at zero. I built this into my open-source <a href="https://github.com/philmcneely/playwright-ai-framework">Python</a> and <a href="https://github.com/philmcneely/playwright-ai-framework-ts">TypeScript</a> Playwright frameworks.</p>
     <p class="def"><b>Measure the AI</b>What did it catch, what did it miss, how often was it wrong, and what did it cost? If you can't answer that, you don't know whether it helps (rule two).</p>
@@ -1703,36 +1702,6 @@ n't target them.</p>
     </ul>
   </div>
 
-  <details class="more">
-    <summary>Test data</summary>
-    <div class="inner prose">
-      <p>The integrity of test data directly affects test results; compromise it and you get false results. A test data set should be realistic, valid and versatile, and the test strategy should cover how to provision, secure, reuse and maintain it.</p>
-      <p><b>Understand each data element</b> along six dimensions: <b>type</b> (input or existing), <b>value</b> (specific or a class of values), <b>time</b> (anything that expires, like credentials, is often why stable tests suddenly fail), <b>reuse</b> (an account can be reused; an order you ship can't), <b>volume</b> (for load and performance), and <b>source</b> (which database, environment or feed).</p>
-      <p><b>Production data</b> has all the naturally occurring complexity that synthetic data falls short of, but copying it is tedious, it drifts when it depends on many tables, it needs obfuscation for privacy and compliance, and it can't test new functionality. Limit it to a stable subset of tests. AI-synthesized data closes much of the realism gap without the privacy risk.</p>
-      <p><b>Automate</b> data creation, prerequisites and cleanup to keep pace with CI/CD, and audit the data regularly so it doesn't go stale and produce false failures.</p>
-    </div>
-  </details>
-  <details class="more">
-    <summary>Accessibility</summary>
-    <div class="inner prose">
-      <p>Accessibility (a11y) means making a product usable by everyone, with or without disabilities. About one in seven people has some form of disability, permanent or temporary. It's the right thing to do, it's better UX for everyone, it widens your audience, and in many countries it's the law.</p>
-      <p><b>Myths to bust:</b></p>
-      <ul>
-        <li><b>"We don't have time."</b> You don't if it's left to the end. Make it accessibility-first.</li>
-        <li><b>"It's the testers' job."</b> It's everyone's: developers, designers, product, test.</li>
-        <li><b>"Automated checks cover it."</b> Tools catch roughly 20–40% of issues. Passing scans don't mean accessible.</li>
-        <li><b>"It's hard."</b> Start with a keyboard and no mouse, then a screen reader (VoiceOver is built into the Mac; NVDA on Windows), then axe, WAVE or Lighthouse.</li>
-        <li><b>"We're WCAG AA, so we're accessible."</b> WCAG is a great guideline. Use it with real user research, and invite real users to test. There's no such thing as 100% accessible.</li>
-      </ul>
-    </div>
-  </details>
-  <details class="more">
-    <summary>Code quality and working agreements</summary>
-    <div class="inner prose">
-      <p>Good code does what it should, follows a consistent style, is easy to understand, is documented, and can be tested. Keep methods small and reusable, limit arguments, handle exceptions and defaults, keep PRs small, update docs and changelogs, and cover existing behavior with tests before refactoring. Much of this belongs in static checks. Measure it with defect metrics and complexity (cyclomatic complexity is decisions + 1; high is hard to test and error-prone).</p>
-      <p>Teams should agree how they work on quality: TDD, BDD or both; pairing; who writes and runs which tests; what's in the DoD; which tools, metrics and standards. These ground rules evolve, usually out of retrospectives, and should be refactored once in a while.</p>
-    </div>
-  </details>
 </section>
 
 <!-- 13 -->
