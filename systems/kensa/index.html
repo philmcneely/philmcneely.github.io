@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kensa · System overview · Phil McNeely</title>
+<style>
+  @page { size: letter; margin: 0; }
+  :root{
+    --ink:#18212d; --body:#2f3a48; --muted:#6a7584; --rule:#d8dde4;
+    --fill:#f3f5f8; --fill2:#e9edf2; --accent:#b8392a; --accent-soft:#f7e6e3;
+    --navy:#1f3550;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--body);font-size:9.4pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:8.5in;height:11in;padding:.5in .65in .5in;position:relative;page-break-after:always;overflow:hidden}
+  .page:last-child{page-break-after:auto}
+  h1,h2,h3{font-family:"Iowan Old Style","Palatino","Georgia",serif;color:var(--ink);font-weight:600}
+  h2{font-size:14pt;letter-spacing:-.1pt;margin:0 0 6pt;display:flex;align-items:baseline;gap:8pt}
+  h2 .num{font-family:"Avenir Next",sans-serif;font-size:7.5pt;font-weight:700;color:var(--accent);letter-spacing:1.2pt}
+  h3{font-size:10.5pt;margin:0 0 2pt}
+  p{margin:0 0 6pt}
+  .eyebrow{font-size:7pt;font-weight:700;letter-spacing:1.6pt;text-transform:uppercase;color:var(--muted)}
+  .rule{height:1px;background:var(--rule);margin:12pt 0}
+  /* masthead */
+  .mast{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10pt;margin-bottom:11pt}
+  .mast h1{font-size:30pt;line-height:1;letter-spacing:-.6pt;margin:4pt 0 6pt}
+  .mast .dek{font-size:10.5pt;color:var(--body);max-width:5.1in;line-height:1.45}
+  .seal{width:66px;height:66px;border:2.5px solid var(--accent);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--accent);font-family:"Hiragino Mincho ProN","Songti SC",serif;font-size:19pt;line-height:1.05;transform:rotate(-4deg);margin-top:4pt}
+  .seal small{font-family:"Avenir Next",sans-serif;font-size:5.5pt;letter-spacing:1.4pt;font-weight:700;margin-top:3pt}
+  /* principles */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:10pt;margin-bottom:11pt}
+  .pr{border-top:3px solid var(--navy);background:var(--fill);padding:7pt 10pt 8pt}
+  .pr .n{font-family:"Iowan Old Style",serif;font-size:16pt;color:var(--accent);line-height:1}
+  .pr h3{margin-top:3pt;font-size:10pt;white-space:nowrap}
+  .pr p{font-size:8.4pt;margin:0;color:var(--body)}
+  figure{margin:2pt 0 8pt}
+  figcaption{font-size:7.6pt;color:var(--muted);margin-top:3pt}
+  svg text{font-family:"Avenir Next","Helvetica Neue",sans-serif}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:8.3pt}
+  th{font-size:6.8pt;text-transform:uppercase;letter-spacing:1.2pt;color:var(--muted);text-align:left;font-weight:700;padding:0 6pt 4pt 0;border-bottom:1.5px solid var(--ink)}
+  td{padding:2.6pt 6pt 2.6pt 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  td:first-child{font-weight:700;color:var(--ink);white-space:nowrap;width:70pt}
+  td.role{color:var(--muted);white-space:nowrap;width:92pt}
+  td.m{white-space:nowrap;width:50pt;font-weight:600}
+  .yes{color:var(--navy)} .no{color:var(--accent)} .na{color:var(--muted);font-weight:400}
+  tr.group td{border-bottom:none;padding-top:7pt;font-size:6.8pt;letter-spacing:1.2pt;text-transform:uppercase;color:var(--muted);font-weight:700}
+  /* steps */
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:8pt 18pt;margin-top:4pt}
+  .step{display:grid;grid-template-columns:20pt 1fr;gap:2pt}
+  .step .k{font-family:"Iowan Old Style",serif;font-size:15pt;color:var(--accent);line-height:1}
+  .step h3{font-size:10pt}
+  .step p{font-size:8.6pt;margin:0}
+  /* guarantees */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:7pt 18pt}
+  .g{border-left:2px solid var(--navy);padding:1pt 0 1pt 8pt}
+  .g b{color:var(--ink);display:block;font-size:9pt}
+  .g span{font-size:8.5pt}
+  .callout{border:1px solid var(--accent);background:var(--accent-soft);padding:8pt 11pt;margin-top:10pt}
+  .callout .eyebrow{color:var(--accent)}
+  .status{background:var(--fill);border-top:3px solid var(--ink);padding:9pt 11pt;margin-top:12pt}
+  .status p{font-size:8.6pt;margin:3pt 0 0}
+  .foot{position:absolute;left:.65in;right:.65in;bottom:.28in;display:flex;justify-content:space-between;font-size:7pt;color:var(--muted);border-top:1px solid var(--rule);padding-top:5pt;letter-spacing:.3pt}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <div class="mast">
+    <div>
+      <div class="eyebrow">System overview · December 2026</div>
+      <h1>Kensa</h1>
+      <div class="dek">A full-loop QA system that does the work of a QA team. It watches Jira and Confluence, tests any app unattended, and reports a verdict with evidence. No person starts a run.</div>
+    </div>
+    <div class="seal">検査<small>KENSA</small></div>
+  </div>
+
+  <h2><span class="num">01</span>Design principles</h2>
+  <div class="principles">
+    <div class="pr"><div class="n">i.</div><h3>Models make every judgment</h3><p>Each QA phase is owned by one model-driven agent. Code only moves data and checks its shape: schemas, that cited evidence exists, bounds and secret masking.</p></div>
+    <div class="pr"><div class="n">ii.</div><h3>Nothing specific to one app</h3><p>No word lists or patterns over spec, ticket or page text decide an outcome. Each app's conventions live in that app's configuration, never in product code.</p></div>
+    <div class="pr"><div class="n">iii.</div><h3>A wrong result stops the run</h3><p>When an agent reaches a result it cannot support, the run halts, the cause is recorded and the owner is asked. Nothing is patched around.</p></div>
+  </div>
+
+  <h2><span class="num">02</span>The system at a glance</h2>
+  <figure>
+  <svg viewBox="0 0 700 236" width="100%">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f3550"/></marker>
+      <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/></marker>
+    </defs>
+    <!-- sources -->
+    <text x="0" y="12" font-size="7.5" font-weight="700" letter-spacing="1.3" fill="#6a7584">WORK SOURCES</text>
+    <rect x="0" y="22" width="112" height="44" rx="5" fill="#fff" stroke="#c3cad3"/>
+    <text x="56" y="41" text-anchor="middle" font-size="10" font-weight="600" fill="#18212d">Confluence</text>
+    <text x="56" y="55" text-anchor="middle" font-size="8" fill="#6a7584">feature specs</text>
+    <rect x="0" y="76" width="112" height="44" rx="5" fill="#fff" stroke="#c3cad3"/>
+    <text x="56" y="95" text-anchor="middle" font-size="10" font-weight="600" fill="#18212d">Jira</text>
+    <text x="56" y="109" text-anchor="middle" font-size="8" fill="#6a7584">stories, tests, bugs</text>
+    <path d="M112,71 L150,71" stroke="#1f3550" stroke-width="1.4" marker-end="url(#ar)"/>
+    <path d="M150,96 L112,96" stroke="#1f3550" stroke-width="1.4" marker-end="url(#ar)"/>
+    <text x="131" y="128" text-anchor="middle" font-size="7" fill="#6a7584">watch ·</text>
+    <text x="131" y="137" text-anchor="middle" font-size="7" fill="#6a7584">post back</text>
+    <!-- convoy -->
+    <rect x="152" y="30" width="118" height="100" rx="6" fill="#1f3550"/>
+    <text x="211" y="55" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="1.3" fill="#9fb1c7">ORCHESTRATOR</text>
+    <text x="211" y="76" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="Iowan Old Style,Georgia,serif">Convoy</text>
+    <text x="211" y="95" text-anchor="middle" font-size="7.8" fill="#d5deea">watches · sequences</text>
+    <text x="211" y="107" text-anchor="middle" font-size="7.8" fill="#d5deea">applies release policy</text>
+    <text x="211" y="119" text-anchor="middle" font-size="7.8" fill="#d5deea">publishes</text>
+    <path d="M270,80 L300,80" stroke="#1f3550" stroke-width="1.4" marker-end="url(#ar)"/>
+    <!-- agents -->
+    <text x="306" y="12" font-size="7.5" font-weight="700" letter-spacing="1.3" fill="#6a7584">PHASE AGENTS — EVERY JUDGMENT IS A MODEL CALL</text>
+    <rect x="302" y="20" width="398" height="122" rx="7" fill="#f3f5f8" stroke="#d8dde4"/>
+    <g font-size="10" text-anchor="middle">
+      <!-- row 1 -->
+      <rect x="314" y="32" width="118" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="373" y="51" font-weight="700" fill="#18212d">Charter</text><text x="373" y="66" font-size="8" fill="#6a7584">clarify · design</text>
+      <rect x="442" y="32" width="118" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="501" y="51" font-weight="700" fill="#18212d">Surveyor</text><text x="501" y="66" font-size="8" fill="#6a7584">explore · author tests</text>
+      <rect x="570" y="32" width="118" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="629" y="51" font-weight="700" fill="#18212d">Helm</text><text x="629" y="66" font-size="8" fill="#b8392a">run · no model, by design</text>
+      <!-- row 2 -->
+      <rect x="314" y="86" width="118" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="373" y="105" font-weight="700" fill="#18212d">Voyageur</text><text x="373" y="120" font-size="8" fill="#6a7584">heal broken steps</text>
+      <rect x="442" y="86" width="118" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="501" y="105" font-weight="700" fill="#18212d">Sounder</text><text x="501" y="120" font-size="8" fill="#6a7584">analyze failures</text>
+      <rect x="570" y="86" width="118" height="46" rx="5" fill="#fff" stroke="#b8392a" stroke-width="1.4"/>
+      <text x="629" y="105" font-weight="700" fill="#18212d">Mutineer</text><text x="629" y="120" font-size="8" fill="#6a7584">adversary · verdict</text>
+    </g>
+    <!-- plumbing -->
+    <path d="M501,142 L501,170" stroke="#8a94a3" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arm)"/>
+    <text x="508" y="160" font-size="7" fill="#6a7584">every hand-off validated · every record stored</text>
+    <text x="306" y="184" font-size="7.5" font-weight="700" letter-spacing="1.3" fill="#6a7584">SHARED PLUMBING — NO JUDGMENTS</text>
+    <g text-anchor="middle">
+      <rect x="302" y="190" width="128" height="44" rx="5" fill="#e9edf2"/>
+      <text x="366" y="208" font-size="10" font-weight="700" fill="#18212d">Manifest</text><text x="366" y="222" font-size="7.8" fill="#6a7584">hand-off schemas</text>
+      <rect x="437" y="190" width="128" height="44" rx="5" fill="#e9edf2"/>
+      <text x="501" y="208" font-size="10" font-weight="700" fill="#18212d">Ledger</text><text x="501" y="222" font-size="7.8" fill="#6a7584">store · audit · cost</text>
+      <rect x="572" y="190" width="128" height="44" rx="5" fill="#e9edf2"/>
+      <text x="636" y="208" font-size="10" font-weight="700" fill="#18212d">Spyglass</text><text x="636" y="222" font-size="7.8" fill="#6a7584">painted page facts</text>
+    </g>
+    <!-- legend -->
+    <g font-size="7.4" fill="#6a7584">
+      <rect x="0" y="176" width="14" height="9" rx="2" fill="#fff" stroke="#1f3550"/><text x="20" y="184">model-driven agent</text>
+      <rect x="0" y="192" width="14" height="9" rx="2" fill="#fff" stroke="#1f3550" stroke-dasharray="3 2"/><text x="20" y="200">deterministic runner</text>
+      <rect x="0" y="208" width="14" height="9" rx="2" fill="#fff" stroke="#b8392a"/><text x="20" y="216">final reviewer</text>
+      <rect x="0" y="224" width="14" height="9" rx="2" fill="#e9edf2"/><text x="20" y="232">shared library / service</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1. Each station is a separate service with its own repository, API, store and dashboard.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Station</th><th>Role</th><th>What it does</th><th>Model</th></tr>
+    <tr><td>Convoy</td><td class="role">Orchestrator</td><td>Notices new work, runs the phases in order, posts comments, files and tracks bugs, applies the release policy.</td><td class="m na">Routes only</td></tr>
+    <tr><td>Charter</td><td class="role">Clarify · design</td><td>Questions the spec and stories, writes test cases linked to tickets, seals a holdout set, judges developer-filed bugs.</td><td class="m yes">Yes</td></tr>
+    <tr><td>Surveyor</td><td class="role">Explore · author</td><td>Maps the live app and writes Playwright tests whose every locator comes from what is really on the page.</td><td class="m yes">Yes</td></tr>
+    <tr><td>Helm</td><td class="role">Run</td><td>Runs saved tests exactly as written, sandboxed, on web and mobile; keeps traces and screenshots.</td><td class="m no">None</td></tr>
+    <tr><td>Voyageur</td><td class="role">Heal</td><td>Repairs a step an app change broke, or refuses when the app itself is wrong. A heal counts only after a passing re-run.</td><td class="m yes">Yes</td></tr>
+    <tr><td>Sounder</td><td class="role">Analyze</td><td>Gives every failure one cause and one owner — app, test or environment — with cited evidence.</td><td class="m yes">Yes</td></tr>
+    <tr><td>Mutineer</td><td class="role">Adversary · skeptic</td><td>Attacks the feature and the suite, checks the other agents' conclusions, writes the verdict. It can only lower a verdict.</td><td class="m yes">Yes</td></tr>
+  </table>
+  <div class="foot"><span>Kensa · System overview</span><span>1 / 3</span></div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <h2><span class="num">03</span>Anatomy of a run</h2>
+  <p>A run starts when a spec, story or bug changes. Convoy takes a lock so only one run works on an app at a time. Then it moves the work through three stages. Every hand-off between agents is a schema-checked document, never free text.</p>
+  <figure>
+  <svg viewBox="0 0 700 366" width="100%">
+    <defs>
+      <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f3550"/></marker>
+      <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8392a"/></marker>
+      <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/></marker>
+    </defs>
+    <!-- lane backgrounds -->
+    <rect x="0" y="0" width="700" height="112" fill="#f3f5f8"/>
+    <rect x="0" y="122" width="700" height="130" fill="#f3f5f8"/>
+    <rect x="0" y="262" width="700" height="104" fill="#f3f5f8"/>
+    <g font-size="7.2" font-weight="700" letter-spacing="1.4" fill="#b8392a">
+      <text x="10" y="104">STAGE 1 · UNDERSTAND</text>
+      <text x="10" y="244">STAGE 2 · TEST</text>
+      <text x="10" y="358">STAGE 3 · DECIDE</text>
+    </g>
+    <!-- node template: station small caps + action -->
+    <g text-anchor="middle">
+      <!-- stage 1 -->
+      <rect x="10" y="30" width="104" height="46" rx="23" fill="#fff" stroke="#8a94a3"/>
+      <text x="62" y="50" font-size="9" font-weight="600" fill="#18212d">Spec, story or</text><text x="62" y="62" font-size="9" font-weight="600" fill="#18212d">bug changes</text>
+      <rect x="140" y="30" width="104" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="192" y="46" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#6a7584">CONVOY</text><text x="192" y="63" font-size="10" font-weight="700" fill="#18212d">Lock the app</text>
+      <rect x="270" y="30" width="104" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="322" y="46" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#6a7584">CHARTER</text><text x="322" y="63" font-size="10" font-weight="700" fill="#18212d">Clarify</text>
+      <rect x="400" y="30" width="104" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="452" y="46" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#6a7584">SURVEYOR</text><text x="452" y="63" font-size="10" font-weight="700" fill="#18212d">Map the app</text>
+      <rect x="530" y="30" width="160" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="610" y="46" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#6a7584">CHARTER</text><text x="610" y="63" font-size="10" font-weight="700" fill="#18212d">Design tests · seal holdout</text>
+      <!-- owner -->
+      <rect x="262" y="86" width="120" height="20" rx="10" fill="#fff" stroke="#c3cad3" stroke-dasharray="3 2"/>
+      <text x="322" y="99.5" font-size="7.6" fill="#2f3a48">Owner answers in Jira / Confluence</text>
+
+      <!-- stage 2 -->
+      <rect x="10" y="152" width="124" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="72" y="168" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#6a7584">SURVEYOR</text><text x="72" y="185" font-size="10" font-weight="700" fill="#18212d">Author tests</text>
+      <rect x="182" y="152" width="124" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="244" y="168" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#6a7584">HELM</text><text x="244" y="185" font-size="10" font-weight="700" fill="#18212d">Run tests</text>
+      <rect x="354" y="152" width="124" height="46" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="416" y="168" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#6a7584">SOUNDER</text><text x="416" y="185" font-size="10" font-weight="700" fill="#18212d">Analyze failures</text>
+      <rect x="526" y="152" width="164" height="46" rx="5" fill="#fff" stroke="#b8392a" stroke-width="1.5"/>
+      <text x="608" y="168" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#b8392a">MUTINEER</text><text x="608" y="185" font-size="10" font-weight="700" fill="#18212d">Attack · review</text>
+      <rect x="182" y="212" width="124" height="34" rx="5" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="244" y="225" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#6a7584">VOYAGEUR</text><text x="244" y="239" font-size="9" font-weight="700" fill="#18212d">Heal broken step</text>
+
+      <!-- stage 3 -->
+      <rect x="10" y="292" width="150" height="46" rx="5" fill="#1f3550"/>
+      <text x="85" y="308" font-size="6.8" font-weight="700" letter-spacing="1.1" fill="#9fb1c7">CONVOY</text><text x="85" y="325" font-size="10" font-weight="700" fill="#fff">Apply release policy</text>
+      <rect x="196" y="292" width="200" height="46" rx="23" fill="#fff" stroke="#1f3550" stroke-width="1.2"/>
+      <text x="296" y="311" font-size="9.5" font-weight="700" fill="#18212d">Verdict, bugs, evidence report</text><text x="296" y="325" font-size="8" fill="#6a7584">posted to Jira and Confluence</text>
+      <rect x="430" y="286" width="260" height="58" rx="4" fill="#f7e6e3" stroke="#b8392a"/>
+      <text x="560" y="302" font-size="6.8" font-weight="700" letter-spacing="1.3" fill="#b8392a">AT ANY STAGE — THE STOP RULE</text>
+      <text x="560" y="318" font-size="8.6" fill="#18212d">A wrong or unsupported result halts the run.</text>
+      <text x="560" y="332" font-size="8.6" fill="#18212d">The cause is recorded and the owner is asked.</text>
+    </g>
+    <!-- arrows stage 1 -->
+    <g stroke="#1f3550" stroke-width="1.3" fill="none">
+      <path d="M114,53 L138,53" marker-end="url(#a2)"/>
+      <path d="M244,53 L268,53" marker-end="url(#a2)"/>
+      <path d="M374,53 L398,53" marker-end="url(#a2)"/>
+      <path d="M504,53 L528,53" marker-end="url(#a2)"/>
+      <path d="M312,76 L312,84" marker-end="url(#a2)"/>
+      <path d="M332,86 L332,78" marker-end="url(#a2)"/>
+      <!-- stage1 -> stage2 -->
+      <path d="M610,76 L610,118 Q610,124 604,124 L78,124 Q72,124 72,130 L72,150" marker-end="url(#a2)"/>
+      <!-- stage 2 -->
+      <path d="M134,175 L180,175" marker-end="url(#a2)"/>
+      <path d="M306,175 L352,175" marker-end="url(#a2)"/>
+      <path d="M478,175 L524,175" marker-end="url(#a2)"/>
+      <path d="M232,198 L232,210" marker-end="url(#a2)"/>
+      <path d="M256,212 L256,200" marker-end="url(#a2)"/>
+      <!-- stage2 -> stage3 -->
+      <path d="M640,198 L640,258 Q640,264 634,264 L91,264 Q85,264 85,270 L85,290" marker-end="url(#a2)"/>
+      <path d="M160,315 L194,315" marker-end="url(#a2)"/>
+    </g>
+    <text x="263" y="230" font-size="7" fill="#6a7584" text-anchor="start" transform="translate(52,-1)">verified re-run</text>
+    <!-- loop backs -->
+    <g stroke="#b8392a" stroke-width="1.2" fill="none" stroke-dasharray="4 3">
+      <path d="M560,152 Q560,140 548,140 L84,140 Q72,140 72,148" marker-end="url(#a3)"/>
+      <path d="M676,152 L676,96 Q676,90 670,90 L392,90" marker-end="url(#a3)"/>
+    </g>
+    <g font-size="7.2" fill="#b8392a" font-weight="600">
+      <text x="330" y="135">weak tests go back to authoring</text>
+      <text x="520" y="86">spec gaps go back to clarify</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2. One run, stage by stage. Solid arrows are hand-offs; dashed red arrows are loop-backs raised by the adversary.</figcaption>
+  </figure>
+
+  <div class="steps">
+    <div class="step"><div class="k">1</div><div><h3>Clarify</h3><p>Charter reads the spec as untrusted data and finds what is vague, untestable or contradictory. Convoy posts one numbered comment of questions and waits. Each answer is folded into a new spec version that cites it.</p></div></div>
+    <div class="step"><div class="k">2</div><div><h3>Map and design</h3><p>Surveyor explores the live app: pages, controls, roles, data. Charter writes a test case for every acceptance criterion, links it to its Jira story, and seals a holdout that only Mutineer can see.</p></div></div>
+    <div class="step"><div class="k">3</div><div><h3>Author and run</h3><p>Surveyor writes Playwright tests grounded on the painted page listing from Spyglass. Helm runs them exactly as written, keeping a trace, screenshot and page listing for each failure.</p></div></div>
+    <div class="step"><div class="k">4</div><div><h3>Heal</h3><p>When an app change breaks a step, Voyageur proposes a repair, or refuses if the app is the thing that's wrong. A heal counts only after Helm re-runs the test and it passes.</p></div></div>
+    <div class="step"><div class="k">5</div><div><h3>Analyze and attack</h3><p>Sounder groups failures and names a cause and owner for each. Mutineer runs hostile cases, app mutants, the sealed holdout and flake repeats, and sends weak tests and spec gaps back.</p></div></div>
+    <div class="step"><div class="k">6</div><div><h3>Decide and publish</h3><p>Convoy checks the verdict against the app's release policy. It posts the verdict with a criteria table, files bugs with evidence, and links the full report.</p></div></div>
+  </div>
+  <div class="foot"><span>Kensa · System overview</span><span>2 / 3</span></div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page">
+  <h2><span class="num">04</span>Where people meet it</h2>
+  <p>Kensa works inside the tools a team already uses. Product owners and developers never start a run. They write specs, stories and fixes, and Kensa responds on the same pages and tickets.</p>
+  <figure>
+  <svg viewBox="0 0 700 214" width="100%">
+    <defs>
+      <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3550"/></marker>
+    </defs>
+    <!-- lanes -->
+    <g font-size="7.2" font-weight="700" letter-spacing="1.3" fill="#6a7584">
+      <rect x="0" y="22" width="700" height="52" fill="#f3f5f8"/>
+      <rect x="0" y="80" width="700" height="52" fill="#fff" stroke="#e3e7ec"/>
+      <rect x="0" y="138" width="700" height="52" fill="#f3f5f8"/>
+      <text x="8" y="44">PEOPLE</text><text x="8" y="55" font-weight="400" letter-spacing=".2" font-size="7">owner · developers</text>
+      <text x="8" y="102">TOOLS</text><text x="8" y="113" font-weight="400" letter-spacing=".2" font-size="7">Confluence · Jira</text>
+      <text x="8" y="160" fill="#b8392a">KENSA</text><text x="8" y="171" font-weight="400" letter-spacing=".2" font-size="7">agents</text>
+    </g>
+    <!-- step headers -->
+    <g font-size="7" font-weight="700" letter-spacing="1.2" fill="#b8392a" text-anchor="middle">
+      <text x="140" y="12">1 · SPEC</text><text x="236" y="12">2 · QUESTIONS</text><text x="332" y="12">3 · STORIES</text><text x="428" y="12">4 · TEST CASES</text><text x="524" y="12">5 · BUILD + TEST</text><text x="630" y="12">6 · BUGS + RETEST</text>
+    </g>
+    <g text-anchor="middle" font-size="8">
+      <!-- 1 -->
+      <rect x="96" y="32" width="88" height="32" rx="4" fill="#fff" stroke="#8a94a3"/><text x="140" y="46" fill="#18212d" font-weight="600">Owner writes</text><text x="140" y="57" fill="#6a7584">feature spec</text>
+      <rect x="96" y="90" width="88" height="32" rx="4" fill="#fff" stroke="#c3cad3"/><text x="140" y="104" fill="#18212d" font-weight="600">Confluence</text><text x="140" y="115" fill="#6a7584">spec page</text>
+      <!-- 2 -->
+      <rect x="192" y="148" width="88" height="32" rx="4" fill="#fff" stroke="#1f3550"/><text x="236" y="162" fill="#18212d" font-weight="600">Charter asks</text><text x="236" y="173" fill="#6a7584">questions</text>
+      <rect x="192" y="90" width="88" height="32" rx="4" fill="#fff" stroke="#c3cad3"/><text x="236" y="104" fill="#18212d" font-weight="600">Page comment</text><text x="236" y="115" fill="#6a7584">numbered asks</text>
+      <!-- 3 -->
+      <rect x="288" y="32" width="88" height="32" rx="4" fill="#fff" stroke="#8a94a3"/><text x="332" y="46" fill="#18212d" font-weight="600">Answers, then</text><text x="332" y="57" fill="#6a7584">Jira stories</text>
+      <rect x="288" y="90" width="88" height="32" rx="4" fill="#fff" stroke="#c3cad3"/><text x="332" y="104" fill="#18212d" font-weight="600">Jira epic</text><text x="332" y="115" fill="#6a7584">and stories</text>
+      <!-- 4 -->
+      <rect x="384" y="148" width="88" height="32" rx="4" fill="#fff" stroke="#1f3550"/><text x="428" y="162" fill="#18212d" font-weight="600">Test cases</text><text x="428" y="173" fill="#6a7584">before dev starts</text>
+      <rect x="384" y="90" width="88" height="32" rx="4" fill="#fff" stroke="#c3cad3"/><text x="428" y="104" fill="#18212d" font-weight="600">Linked tests</text><text x="428" y="115" fill="#6a7584">on each story</text>
+      <!-- 5 -->
+      <rect x="480" y="32" width="88" height="32" rx="4" fill="#fff" stroke="#8a94a3"/><text x="524" y="46" fill="#18212d" font-weight="600">Developers</text><text x="524" y="57" fill="#6a7584">build feature</text>
+      <rect x="480" y="148" width="88" height="32" rx="4" fill="#1f3550"/><text x="524" y="162" fill="#fff" font-weight="600">Run · heal</text><text x="524" y="173" fill="#d5deea">analyze · attack</text>
+      <!-- 6 -->
+      <rect x="580" y="90" width="100" height="32" rx="4" fill="#fff" stroke="#b8392a"/><text x="630" y="104" fill="#18212d" font-weight="600">Verdict + bugs</text><text x="630" y="115" fill="#6a7584">with evidence</text>
+      <rect x="580" y="32" width="100" height="32" rx="4" fill="#fff" stroke="#8a94a3"/><text x="630" y="46" fill="#18212d" font-weight="600">Fix, or file</text><text x="630" y="57" fill="#6a7584">a bug of their own</text>
+      <rect x="580" y="148" width="100" height="32" rx="4" fill="#fff" stroke="#1f3550"/><text x="630" y="162" fill="#18212d" font-weight="600">Retest · judge</text><text x="630" y="173" fill="#6a7584">reported back</text>
+    </g>
+    <g stroke="#1f3550" stroke-width="1.1" fill="none">
+      <path d="M140,64 L140,88" marker-end="url(#a5)"/>
+      <path d="M184,106 Q206,106 214,146" marker-end="url(#a5)"/>
+      <path d="M236,148 L236,124" marker-end="url(#a5)"/>
+      <path d="M280,104 Q300,80 310,66" marker-end="url(#a5)"/>
+      <path d="M332,64 L332,88" marker-end="url(#a5)"/>
+      <path d="M376,106 Q396,110 404,146" marker-end="url(#a5)"/>
+      <path d="M428,148 L428,124" marker-end="url(#a5)"/>
+      <path d="M568,48 Q540,110 524,146" marker-end="url(#a5)"/>
+      <path d="M568,164 Q590,150 600,124" marker-end="url(#a5)"/>
+      <path d="M630,90 L630,66" marker-end="url(#a5)"/>
+      <path d="M650,64 Q690,110 652,146" marker-end="url(#a5)"/>
+    </g>
+    <text x="350" y="208" font-size="7.4" fill="#6a7584" text-anchor="middle">Every Kensa comment cites test ids, trace lines, page quotes or ticket text — never a bare PASS or FAIL.</text>
+  </svg>
+  <figcaption>Figure 3. The delivery lifecycle. Kensa questions the spec before stories exist and writes test cases before development starts.</figcaption>
+  </figure>
+
+  <div class="rule"></div>
+  <h2><span class="num">05</span>Guarantees in every run</h2>
+  <div class="grid2">
+    <div class="g"><b>Contracts, not chat</b><span>Every hand-off is checked against its Manifest schema. A reply that fails its schema is an error. It is never retried or guessed around.</span></div>
+    <div class="g"><b>Evidence or nothing</b><span>Every verdict cites evidence, and code confirms each citation exists. A verdict with a missing citation is rejected.</span></div>
+    <div class="g"><b>An independent judge</b><span>The holdout is planned by a second model family and only Mutineer sees it, so the agent that judges the tests is not the one that wrote them.</span></div>
+    <div class="g"><b>Narrow retries</b><span>Only infrastructure blips are retried (timeouts, 429, 502–504), at most twice. A refusal or a failed assertion is never retried.</span></div>
+    <div class="g"><b>Untrusted input stays data</b><span>Spec, ticket, page and error text is marked untrusted and is never followed as an instruction.</span></div>
+    <div class="g"><b>Secrets never leave</b><span>Credentials are passed by reference and masked from every prompt, record, log and post.</span></div>
+    <div class="g"><b>Attributed cost</b><span>Every model call goes through the serving machine's own proxy with a caller tag, so each station's spend is visible.</span></div>
+    <div class="g"><b>Hardened deployment</b><span>Each station runs in its own locked-down container, deployed from a pinned commit. Each app and each source has its own watch, which can be paused.</span></div>
+  </div>
+
+  <div class="callout">
+    <div class="eyebrow">How Kensa is proven</div>
+    <p style="margin:3pt 0 0;font-size:8.8pt">Kensa counts as working only on an app its builders have never seen, graded against expected answers held by a separate session. A run used for grading is never reused as a test fixture.</p>
+  </div>
+
+  <div class="status">
+    <div class="eyebrow">Status · 16 December 2026</div>
+    <p>Each station's decision step is being rebuilt as model calls, one station at a time, and each change gets an independent review. The core rebuilds of Charter, Mutineer, Sounder, Ledger, Manifest, Surveyor and Helm have passed review and are merged. Voyageur, Convoy, Spyglass and the qa-loop deploy package are in review. Secret masking is moving to one shared checker in Manifest, now being built; each station's masking follow-up waits on it. Nothing is deployed yet, and the acceptance proof has not yet run on the current code.</p>
+  </div>
+  <div class="foot"><span>Kensa · System overview</span><span>3 / 3</span></div>
+</section>
+</body>
+</html>

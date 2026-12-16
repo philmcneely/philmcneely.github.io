@@ -279,7 +279,7 @@
 <header class="top">
   <div class="top-in">
     <a class="home" href="../" aria-label="Phil McNeely, home">Phil McNeely</a>
-    <nav class="sec-nav" aria-label="Systems"><a href="#fleet">Fleet</a><a href="#memory">Memory</a><a href="#intake">Intake</a><a href="#dispatch">Dispatch</a><a href="#podcast">Podcast</a><a href="#karakuri">Karakuri</a><a href="#qa">QA</a><a href="#gm">Game master</a><a href="#meetings">Meetings</a><a href="#selfheal">Self-heal</a><a href="#storage">Storage</a><a href="#also">Also</a><a href="#open">Open</a></nav>
+    <nav class="sec-nav" aria-label="Systems"><a href="#fleet">Fleet</a><a href="#memory">Memory</a><a href="#intake">Intake</a><a href="#dispatch">Dispatch</a><a href="#podcast">Podcast</a><a href="#karakuri">Karakuri</a><a href="#qa">QA</a><a href="#kensa">Kensa</a><a href="#gm">Game master</a><a href="#meetings">Meetings</a><a href="#selfheal">Self-heal</a><a href="#storage">Storage</a><a href="#also">Also</a><a href="#open">Open</a></nav>
   </div>
 </header>
 
@@ -288,7 +288,7 @@
     <p class="kick">Draconis · systems tour</p>
     <h1>How the system works.</h1>
     <p class="lede">A rack of GPUs at home, a crowd of small machines, and a pile of software I built so they do useful work without me hovering. This is the tour: what each system does, how work flows through it, what is actually running, and what still isn&rsquo;t. I&rsquo;m a tester at heart, so the rough edges are on the page too.</p>
-    <p class="meta">Updated 3 November 2026</p>
+    <p class="meta">Updated 16 December 2026</p>
   </div>
 
   <div class="col key">
@@ -311,11 +311,12 @@
 <li><a href="#podcast"><span class="n">05</span><span class="t">Podcast &amp; voice studio <span class="tag run">running</span></span><span class="d">Shows scripted, voiced, verified and delivered, with voices made in a separate tool.</span></a></li>
 <li><a href="#karakuri"><span class="n">06</span><span class="t">Karakuri <span class="tag prog">in progress</span></span><span class="d">A factory of small local models with hard quality gates, built to mimic a frontier model. You shape the plan as a board of cards before anything is made.</span></a></li>
 <li><a href="#qa"><span class="n">07</span><span class="t">QA &amp; test tooling <span class="tag prog">in progress</span></span><span class="d">A test-generation pipeline of separate stages joined by model-free contracts, and the harness that tells me if it works.</span></a></li>
-<li><a href="#gm"><span class="n">08</span><span class="t">AI game master <span class="tag prog">in progress</span></span><span class="d">Generate a tabletop adventure, then hand it to an LLM that runs it like a game master, by voice.</span></a></li>
-<li><a href="#meetings"><span class="n">09</span><span class="t">Meeting intelligence <span class="tag run">running</span></span><span class="d">Recordings in; transcripts, speakers and summaries out, all processed on my own machines.</span></a></li>
-<li><a href="#selfheal"><span class="n">10</span><span class="t">Self-healing operations <span class="tag prog">in progress</span></span><span class="d">Watchdogs, red alerts, a local-model triage ladder and runbooks. The goal is zero alerts.</span></a></li>
-<li><a href="#storage"><span class="n">11</span><span class="t">Storage &amp; backup <span class="tag run">running</span></span><span class="d">Hundreds of terabytes on shucked drives, with a nightly copy to a backup server.</span></a></li>
-<li><a href="#also"><span class="n">12</span><span class="t">The rest of the workshop <span class="tag run">running</span></span><span class="d">A debate room for models, a coffee machine that works without its app, a 3D-printing workflow, and a handful of tools and games.</span></a></li>
+<li><a href="#kensa"><span class="n">08</span><span class="t">Kensa <span class="tag prog">in progress</span></span><span class="d">A full-loop QA system: one model-driven agent per test phase, watching Jira and Confluence and testing any app unattended.</span></a></li>
+<li><a href="#gm"><span class="n">09</span><span class="t">AI game master <span class="tag prog">in progress</span></span><span class="d">Generate a tabletop adventure, then hand it to an LLM that runs it like a game master, by voice.</span></a></li>
+<li><a href="#meetings"><span class="n">10</span><span class="t">Meeting intelligence <span class="tag run">running</span></span><span class="d">Recordings in; transcripts, speakers and summaries out, all processed on my own machines.</span></a></li>
+<li><a href="#selfheal"><span class="n">11</span><span class="t">Self-healing operations <span class="tag prog">in progress</span></span><span class="d">Watchdogs, red alerts, a local-model triage ladder and runbooks. The goal is zero alerts.</span></a></li>
+<li><a href="#storage"><span class="n">12</span><span class="t">Storage &amp; backup <span class="tag run">running</span></span><span class="d">Hundreds of terabytes on shucked drives, with a nightly copy to a backup server.</span></a></li>
+<li><a href="#also"><span class="n">13</span><span class="t">The rest of the workshop <span class="tag run">running</span></span><span class="d">A debate room for models, a coffee machine that works without its app, a 3D-printing workflow, and a handful of tools and games.</span></a></li>
     </ol>
   </div>
 
@@ -842,10 +843,35 @@
   
   <div class="wide shots" data-system="qa"></div>
 </section>
+<section class="sys" id="kensa" data-system="kensa" aria-labelledby="kensa-h">
+  <div class="wide"><div class="rule"></div></div>
+  <div class="col head">
+    <p class="kick">08 · Quality</p>
+    <h2 id="kensa-h">Kensa <span class="tag prog">in progress</span></h2>
+    <p class="slede">A full-loop QA system that does the work of a test team. It watches Jira and Confluence, tests any app unattended, and reports a verdict with evidence. Nobody starts a run.</p>
+    <div class="parts" aria-label="Built with"><span>Python</span><span>TypeScript</span><span>Playwright</span><span>JSON-schema hand-offs</span><span>local models</span></div>
+  </div>
+  <div class="col prose"><p>Kensa (検査, &ldquo;inspection&rdquo;) is the next step past the pipeline above. Each phase of testing is owned by its own <b>model-driven agent</b>, and each one is a separate service with its own repository, store and dashboard. <b>Convoy</b> notices new work and runs the phases in order. <b>Charter</b> questions the spec before stories exist, writes test cases linked to tickets, and seals a holdout set. <b>Surveyor</b> maps the live app and writes Playwright tests whose every locator comes from what is really painted on the page. <b>Helm</b> runs them exactly as written, with no model at all. <b>Voyageur</b> heals a step an app change broke, or refuses when the app itself is wrong. <b>Sounder</b> gives every failure one cause and one owner. <b>Mutineer</b>, the adversary, attacks the feature and the suite and writes the verdict; it can only lower one.</p>
+  <p>Three rules hold it together. Models make every judgment; code only moves data and checks its shape. Nothing is specific to one app: no word lists or patterns over spec or page text decide anything. And a wrong result stops the run, records the cause and asks the owner, instead of being patched around. Every hand-off is a schema-checked document, every verdict cites evidence that code confirms exists, and every model call goes through a proxy so the spend per agent is visible.</p></div>
+  <div class="wide">
+    <figure class="dgm">
+      <div class="dgm-in"><img src="img/kensa-run.webp" alt="One Kensa run in three stages. Understand: a spec, story or bug change; Convoy locks the app; Charter clarifies with the owner in Jira or Confluence; Surveyor maps the app; Charter designs tests and seals a holdout. Test: Surveyor authors tests, Helm runs them, Voyageur heals broken steps with a verified re-run, Sounder analyzes failures, Mutineer attacks and reviews, sending weak tests back to authoring and spec gaps back to clarify. Decide: Convoy applies the release policy and posts the verdict, bugs and evidence report. At any stage a wrong or unsupported result halts the run." loading="lazy" style="display:block;width:100%;height:auto;border-radius:3px"></div>
+      <figcaption>One run, stage by stage. Dashed red lines are loop-backs raised by the adversary. <a href="kensa/">Read the full three-page overview &rarr;</a></figcaption>
+    </figure>
+  </div>
+  <div class="col">
+    <div class="two">
+      <div class="works"><h3 class="lbl">What works</h3><ul><li>All eight stations exist as separate services, each with its own tests</li><li>Charter, Mutineer, Sounder and Surveyor rebuilt so models make the decisions; Helm, Ledger and Manifest reworked as model-free plumbing. Each passed an independent review</li><li>Schema-checked hand-offs and an append-only record of every run</li><li>A sealed holdout that only the adversary sees, so the judge is not the author</li></ul></div>
+      <div class="gaps"><h3 class="lbl">What doesn&rsquo;t yet</h3><ul><li>Voyageur, Convoy and Spyglass rebuilds are still in review</li><li>Secret masking is moving to one shared checker; each station waits on it</li><li>Nothing is deployed yet</li><li>The acceptance proof, a run on an app its builders have never seen, has not run on the current code</li></ul></div>
+    </div>
+  </div>
+  <p class="col" style="margin-top:28px"><a href="kensa/">Full overview</a> &middot; <a href="kensa/kensa-overview.pdf">PDF, 3 pages</a></p>
+  <div class="wide shots" data-system="kensa"></div>
+</section>
 <section class="sys" id="gm" data-system="gm" aria-labelledby="gm-h">
   <div class="wide"><div class="rule"></div></div>
   <div class="col head">
-    <p class="kick">08 · Games</p>
+    <p class="kick">09 · Games</p>
     <h2 id="gm-h">AI game master <span class="tag prog">in progress</span></h2>
     <p class="slede">Generate a tabletop adventure, then hand it to an LLM that runs it like a game master: you talk, it narrates, and the dice stay fair.</p>
     <div class="parts" aria-label="Built with"><span>Go</span><span>YAML rule adapters</span><span>Whisper (speech in)</span><span>multi-voice TTS (speech out)</span><span>generated ambience</span></div>
@@ -908,7 +934,7 @@
 <section class="sys" id="meetings" data-system="meetings" aria-labelledby="meetings-h">
   <div class="wide"><div class="rule"></div></div>
   <div class="col head">
-    <p class="kick">09 · Meetings</p>
+    <p class="kick">10 · Meetings</p>
     <h2 id="meetings-h">Meeting intelligence <span class="tag run">running</span></h2>
     <p class="slede">Recordings go in. Transcripts, speakers and summaries come out, and the work runs on my own machines.</p>
     <div class="parts" aria-label="Built with"><span>FastAPI</span><span>React</span><span>SQLite</span><span>local ASR + diarization</span><span>voiceprints</span><span>CPU-only</span></div>
@@ -979,7 +1005,7 @@
 <section class="sys" id="selfheal" data-system="selfheal" aria-labelledby="selfheal-h">
   <div class="wide"><div class="rule"></div></div>
   <div class="col head">
-    <p class="kick">10 · Operations</p>
+    <p class="kick">11 · Operations</p>
     <h2 id="selfheal-h">Self-healing operations <span class="tag prog">in progress</span></h2>
     <p class="slede">The goal is zero alerts. An alert means the automation gave up and handed the problem to me.</p>
     <div class="parts" aria-label="Built with"><span>cron + launchd + systemd</span><span>event bus</span><span>local triage models</span><span>IPMI watchdog</span><span>smart plugs</span></div>
@@ -1064,7 +1090,7 @@
 <section class="sys" id="storage" data-system="storage" aria-labelledby="storage-h">
   <div class="wide"><div class="rule"></div></div>
   <div class="col head">
-    <p class="kick">11 · Data</p>
+    <p class="kick">12 · Data</p>
     <h2 id="storage-h">Storage &amp; backup <span class="tag run">running</span></h2>
     <p class="slede">Hundreds of terabytes on shucked drives. The rule: if I can&rsquo;t find it or reach it, I don&rsquo;t really have it.</p>
     <div class="parts" aria-label="Built with"><span>rsync</span><span>AES-256 (openssl)</span><span>SSH</span><span>cron + launchd</span><span>USB drive enclosures</span></div>
@@ -1135,7 +1161,7 @@
 <section class="sys" id="also" data-system="also" aria-labelledby="also-h">
   <div class="wide"><div class="rule"></div></div>
   <div class="col head">
-    <p class="kick">12 · Everything else</p>
+    <p class="kick">13 · Everything else</p>
     <h2 id="also-h">The rest of the workshop <span class="tag run">running</span></h2>
     <p class="slede">Around the big systems sit the smaller ones: a debate room for models, a coffee machine, a 3D-printing workflow, a few tools and a few games.</p>
     <div class="parts" aria-label="Built with"><span>Docker</span><span>Node.js</span><span>FastAPI</span><span>local vision model</span><span>PLA</span></div>
@@ -1208,7 +1234,7 @@
   <section class="sys" id="open" aria-labelledby="open-h">
     <div class="wide"><div class="rule"></div></div>
     <div class="col head">
-      <p class="kick">13 · The public parts</p>
+      <p class="kick">14 · The public parts</p>
       <h2 id="open-h">Open them</h2>
       <p class="slede">Everything above runs behind my own network and a login. These are the pieces you can open right now.</p>
     </div>
@@ -1228,6 +1254,11 @@
           <div class="ct">Unwatched <span class="tag run">live</span></div>
           <div class="cd">An island of AI citizens with free will. You write letters, not orders, and the town keeps living while you are away.</div>
           <div class="go">visit the island &rarr;</div>
+        </a>
+        <a class="card" href="kensa/">
+          <div class="ct">Kensa overview</div>
+          <div class="cd">Three pages on the full-loop QA system: its stations, how a run moves from spec to verdict, and the guarantees every run keeps.</div>
+          <div class="go">read the overview &rarr;</div>
         </a>
         <a class="card" href="https://philmcneely.github.io/skill-browser/">
           <div class="ct">Skill Browser</div>
